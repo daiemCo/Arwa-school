@@ -121,12 +121,12 @@
         }
 
         .btn {
-            padding: 0.6rem 1.2rem;
+            padding: 0.65rem 1.25rem;
             border: none;
             border-radius: 8px;
             cursor: pointer;
             font-weight: 700;
-            font-size: 0.92rem;
+            font-size: 0.95rem;
             transition: all 0.2s;
             display: inline-flex;
             align-items: center;
@@ -169,12 +169,47 @@
             gap: 8px;
         }
 
+        .term-switcher-bar {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 1.25rem;
+            background: #f8fafc;
+            padding: 0.6rem;
+            border-radius: 10px;
+            border: 1px solid var(--border);
+        }
+
+        .term-switch-btn {
+            flex: 1;
+            padding: 0.7rem 1rem;
+            border-radius: 8px;
+            border: 2px solid transparent;
+            background: white;
+            color: #334155;
+            font-weight: 800;
+            cursor: pointer;
+            transition: all 0.2s;
+            text-align: center;
+        }
+
+        .term-switch-btn.active-t1 {
+            background: var(--primary);
+            color: white;
+            border-color: var(--primary);
+        }
+
+        .term-switch-btn.active-t2 {
+            background: var(--secondary);
+            color: white;
+            border-color: var(--secondary);
+        }
+
         .term-header {
             background: linear-gradient(135deg, #eff6ff, #dbeafe);
             border-right: 5px solid var(--primary);
             padding: 0.85rem 1.1rem;
             border-radius: 8px;
-            margin: 1.5rem 0 0.75rem;
+            margin: 1.25rem 0 0.75rem;
             display: flex;
             justify-content: space-between;
             align-items: center;
@@ -188,7 +223,7 @@
         }
 
         .term-header h4 {
-            font-size: 1.15rem;
+            font-size: 1.1rem;
             color: var(--primary);
             font-weight: 800;
         }
@@ -199,8 +234,8 @@
 
         .form-grid {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-            gap: 1.1rem;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 1rem;
             margin-bottom: 1.25rem;
         }
 
@@ -224,6 +259,7 @@
             font-size: 0.98rem;
             transition: border-color 0.2s;
             width: 100%;
+            background: white;
         }
 
         input:focus, select:focus {
@@ -237,21 +273,23 @@
             right: 0;
             left: 0;
             background: white;
-            border: 1px solid var(--border);
+            border: 1.5px solid var(--primary-light);
             border-radius: 8px;
-            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
-            z-index: 100;
-            max-height: 200px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.14);
+            z-index: 200;
+            max-height: 220px;
             overflow-y: auto;
             display: none;
         }
 
         .suggestion-item {
-            padding: 0.7rem 1rem;
+            padding: 0.75rem 1rem;
             cursor: pointer;
             border-bottom: 1px solid #f1f5f9;
             display: flex;
             justify-content: space-between;
+            align-items: center;
+            font-weight: 700;
         }
 
         .suggestion-item:hover {
@@ -299,7 +337,7 @@
 
         table {
             width: 100%;
-            min-width: 620px;
+            min-width: 520px;
             border-collapse: collapse;
         }
 
@@ -307,7 +345,7 @@
             padding: 0.65rem 0.5rem;
             text-align: center;
             border: 1px solid var(--border);
-            font-size: 0.88rem;
+            font-size: 0.9rem;
         }
 
         th {
@@ -326,11 +364,11 @@
         }
 
         .grade-input {
-            width: 72px;
+            width: 85px;
             text-align: center;
-            padding: 0.35rem 0.25rem;
+            padding: 0.4rem 0.3rem;
             font-weight: bold;
-            font-size: 0.92rem;
+            font-size: 0.95rem;
         }
 
         .total-cell {
@@ -346,10 +384,10 @@
         }
 
         .alert {
-            padding: 0.9rem;
+            padding: 0.9rem 1rem;
             border-radius: 8px;
             margin-bottom: 1rem;
-            font-weight: 600;
+            font-weight: 700;
             display: none;
         }
 
@@ -359,13 +397,19 @@
         .hidden { display: none !important; }
 
         .badge {
-            padding: 0.25rem 0.6rem;
+            padding: 0.25rem 0.65rem;
             border-radius: 6px;
             font-size: 0.85rem;
             font-weight: 700;
             background: #dbeafe;
             color: #1e40af;
             display: inline-block;
+        }
+
+        .save-action-box {
+            margin-top: 1.5rem;
+            padding-top: 1rem;
+            border-top: 2px dashed var(--border);
         }
 
         footer {
@@ -444,14 +488,14 @@
 
         <section id="visitor-section" class="card">
             <h2 class="card-title">🔍 الاستعلام عن درجات الطالبة</h2>
-            <p style="margin-bottom: 1.25rem; color: #64748b;">يرجى إدخال <strong>الاسم الرباعي للطالبة</strong> و <strong>الرقم السري</strong> بشكل متطابق لعرض كشف الدرجات.</p>
+            <p style="margin-bottom: 1.25rem; color: #64748b;">يرجى إدخال <strong>الاسم الرباعي للطالبة</strong> و <strong>الرقم السري</strong> الصحيح معاً لعرض كشف الدرجات.</p>
             
             <div id="visitor-alert" class="alert alert-error"></div>
 
             <div class="form-grid">
                 <div class="form-group">
                     <label>الاسم الرباعي للطالبة:</label>
-                    <input type="text" id="search-name" placeholder="اكتب الاسم الرباعي كاملاً...">
+                    <input type="text" id="search-name" placeholder="اكتب الاسم الرباعي كاملاً (4 كلمات)...">
                 </div>
                 <div class="form-group">
                     <label>الرقم السري:</label>
@@ -467,7 +511,7 @@
                 <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 0.75rem; background: #f8fafc; padding: 1rem; border-radius: 10px; border: 1px solid var(--border);">
                     <div>
                         <h3 id="res-student-name" style="color: var(--primary);"></h3>
-                        <span class="badge">مدرسة أروى بنت أحمد الصليحي للبنات</span>
+                        <span id="res-student-meta" class="badge">مدرسة أروى بنت أحمد الصليحي للبنات</span>
                     </div>
                     <div style="font-size: 0.95rem;">
                         <div>المجموع العام (الفصلين): <strong id="res-grand-total" style="color: var(--primary);"></strong></div>
@@ -486,10 +530,10 @@
                         <thead>
                             <tr>
                                 <th>المادة الدراسية</th>
-                                <th>محصلة الشهر الأول</th>
-                                <th>اختبار الشهر الأول</th>
-                                <th>محصلة الشهر الثاني</th>
-                                <th>اختبار الشهر الثاني</th>
+                                <th id="res-t1-m1-label">محصلة الشهر 1</th>
+                                <th id="res-t1-e1-label">اختبار الشهر 1</th>
+                                <th id="res-t1-m2-label">محصلة الشهر 2</th>
+                                <th id="res-t1-e2-label">اختبار الشهر 2</th>
                                 <th>المجموع</th>
                             </tr>
                         </thead>
@@ -509,10 +553,10 @@
                         <thead>
                             <tr>
                                 <th>المادة الدراسية</th>
-                                <th>محصلة الشهر الأول</th>
-                                <th>اختبار الشهر الأول</th>
-                                <th>محصلة الشهر الثاني</th>
-                                <th>اختبار الشهر الثاني</th>
+                                <th id="res-t2-m1-label">محصلة الشهر 1</th>
+                                <th id="res-t2-e1-label">اختبار الشهر 1</th>
+                                <th id="res-t2-m2-label">محصلة الشهر 2</th>
+                                <th id="res-t2-e2-label">اختبار الشهر 2</th>
                                 <th>المجموع</th>
                             </tr>
                         </thead>
@@ -567,8 +611,30 @@
                 <div class="form-grid">
                     <div class="form-group">
                         <label>الاسم الرباعي للطالبة:</label>
-                        <input type="text" id="new-student-name" placeholder="اكتب الاسم الرباعي للطالبة..." oninput="handleNameAutocomplete(this.value, 'add-suggestions')">
-                        <div id="add-suggestions" class="suggestions-list"></div>
+                        <input type="text" id="new-student-name" placeholder="اكتب الاسم الرباعي للطالبة (4 كلمات)...">
+                    </div>
+
+                    <div class="form-group">
+                        <label>المرحلة:</label>
+                        <select id="new-student-stage">
+                            <option value="المرحلة الأساسية">المرحلة الأساسية</option>
+                            <option value="المرحلة الثانوية">المرحلة الثانوية</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label>الصف:</label>
+                        <select id="new-student-class">
+                            <option value="الأول">الأول</option>
+                            <option value="الثاني">الثاني</option>
+                            <option value="الثالث">الثالث</option>
+                            <option value="الرابع">الرابع</option>
+                            <option value="الخامس">الخامس</option>
+                            <option value="السادس">السادس</option>
+                            <option value="السابع">السابع</option>
+                            <option value="الثامن">الثامن</option>
+                            <option value="التاسع">التاسع</option>
+                        </select>
                     </div>
 
                     <div class="form-group">
@@ -584,78 +650,113 @@
             </div>
 
             <div id="enter-grades-tab" class="card hidden">
-                <h3 class="card-title">📝 رصد درجات المواد الدراسية</h3>
-                
-                <div class="form-group" style="margin-bottom: 1.25rem;">
-                    <label>ابحث عن اسم الطالبة (اكتب أول 3 أحرف):</label>
-                    <input type="text" id="grade-student-search" placeholder="اكتب أول 3 أحرف من اسم الطالبة..." oninput="handleNameAutocomplete(this.value, 'grade-suggestions', true)">
-                    <div id="grade-suggestions" class="suggestions-list"></div>
+                <h3 class="card-title">📝 تعبئة ورصد درجات المواد الدراسية</h3>
+
+                <!-- أيقونة بالأعلى لتغيير الفصل الدراسي -->
+                <div class="term-switcher-bar">
+                    <button type="button" id="btn-term-1" class="term-switch-btn active-t1" onclick="selectActiveTerm('term1')">
+                        📘 الفصل الدراسي الأول
+                    </button>
+                    <button type="button" id="btn-term-2" class="term-switch-btn" onclick="selectActiveTerm('term2')">
+                        📗 الفصل الدراسي الثاني
+                    </button>
+                </div>
+
+                <!-- أيقونة الاسم + المرحلة + الصف -->
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label>الاسم (اكتب أول 3 أحرف ليظهر الاسم كاملاً):</label>
+                        <input type="text" id="grade-student-search" placeholder="اكتب أول 3 أحرف من الاسم..." oninput="handleNameAutocomplete(this.value, 'grade-suggestions')">
+                        <div id="grade-suggestions" class="suggestions-list"></div>
+                    </div>
+
+                    <div class="form-group">
+                        <label>المرحلة:</label>
+                        <select id="grade-student-stage" onchange="onStageOrClassChange()">
+                            <option value="المرحلة الأساسية">المرحلة الأساسية</option>
+                            <option value="المرحلة الثانوية">المرحلة الثانوية</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label>الصف:</label>
+                        <select id="grade-student-class" onchange="onStageOrClassChange()">
+                            <option value="الأول">الأول</option>
+                            <option value="الثاني">الثاني</option>
+                            <option value="الثالث">الثالث</option>
+                            <option value="الرابع">الرابع</option>
+                            <option value="الخامس">الخامس</option>
+                            <option value="السادس">السادس</option>
+                            <option value="السابع">السابع</option>
+                            <option value="الثامن">الثامن</option>
+                            <option value="التاسع">التاسع</option>
+                        </select>
+                    </div>
                 </div>
 
                 <div id="selected-student-banner" class="hidden" style="background: #eff6ff; padding: 0.9rem; border-radius: 8px; margin-bottom: 1rem; border: 1px solid #bfdbfe; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px;">
                     <div>
-                        <span>الطالبة المحددة: </span>
+                        <span>الطالبة: </span>
                         <strong id="banner-name" style="color: var(--primary); font-size: 1.05rem;"></strong>
                     </div>
-                    <span class="badge">مدرسة أروى</span>
+                    <span id="banner-meta" class="badge"></span>
                 </div>
 
                 <div id="grades-alert" class="alert alert-success"></div>
 
-                <div class="term-header">
-                    <h4>📘 الفصل الدراسي الأول</h4>
-                    <span style="font-size: 0.85rem; color: #334155;">اسحب الجدول أفقياً على الهاتف لرؤية جميع الخانات</span>
+                <!-- اختيار الشهر الميلادي وإضافة المحصلة والاختبار الشهري -->
+                <div id="active-term-header" class="term-header">
+                    <h4 id="active-term-title">📘 رصد درجات الفصل الدراسي الأول</h4>
+                    <div style="display: flex; align-items: center; gap: 8px; flex-wrap: wrap;">
+                        <label for="gregorian-month-select" style="margin: 0; font-size: 0.88rem;">الشهر الميلادي:</label>
+                        <select id="gregorian-month-select" style="width: auto; padding: 0.4rem 0.7rem; font-weight: 700;" onchange="renderActiveTermTable()">
+                            <option value="يناير">يناير (شهر 1)</option>
+                            <option value="فبراير">فبراير (شهر 2)</option>
+                            <option value="مارس">مارس (شهر 3)</option>
+                            <option value="أبريل">أبريل (شهر 4)</option>
+                            <option value="مايو">مايو (شهر 5)</option>
+                            <option value="يونيو">يونيو (شهر 6)</option>
+                            <option value="يوليو">يوليو (شهر 7)</option>
+                            <option value="أغسطس">أغسطس (شهر 8)</option>
+                            <option value="سبتمبر">سبتمبر (شهر 9)</option>
+                            <option value="أكتوبر">أكتوبر (شهر 10)</option>
+                            <option value="نوفمبر">نوفمبر (شهر 11)</option>
+                            <option value="ديسمبر">ديسمبر (شهر 12)</option>
+                        </select>
+                    </div>
                 </div>
+
                 <div class="table-responsive">
-                    <table>
+                    <table id="admin-grades-table">
                         <thead>
                             <tr>
                                 <th style="min-width: 135px;">المادة</th>
-                                <th>محصلة الشهر الأول</th>
-                                <th>اختبار الشهر الأول</th>
-                                <th>محصلة الشهر الثاني</th>
-                                <th>اختبار الشهر الثاني</th>
-                                <th>المجموع</th>
+                                <th id="col-assessment-label">محصلة الشهر (يناير)</th>
+                                <th id="col-exam-label">اختبار الشهر (يناير)</th>
+                                <th>مجموع الشهر</th>
                             </tr>
                         </thead>
-                        <tbody id="admin-term1-body"></tbody>
+                        <tbody id="admin-subjects-body"></tbody>
                     </table>
                 </div>
 
-                <div class="term-header term-2">
-                    <h4>📗 الفصل الدراسي الثاني</h4>
-                    <span style="font-size: 0.85rem; color: #334155;">اسحب الجدول أفقياً على الهاتف لرؤية جميع الخانات</span>
+                <!-- زر الحفظ الواضح -->
+                <div class="save-action-box">
+                    <button type="button" class="btn btn-primary" onclick="saveStudentGrades()" style="width: 100%; justify-content: center; font-size: 1.08rem; padding: 0.85rem;">
+                        💾 حفظ واعتماد درجات الطالبة
+                    </button>
                 </div>
-                <div class="table-responsive">
-                    <table class="term-2-table">
-                        <thead>
-                            <tr>
-                                <th style="min-width: 135px;">المادة</th>
-                                <th>محصلة الشهر الأول</th>
-                                <th>اختبار الشهر الأول</th>
-                                <th>محصلة الشهر الثاني</th>
-                                <th>اختبار الشهر الثاني</th>
-                                <th>المجموع</th>
-                            </tr>
-                        </thead>
-                        <tbody id="admin-term2-body"></tbody>
-                    </table>
-                </div>
-
-                <button class="btn btn-primary" onclick="saveStudentGrades()" style="margin-top: 1.5rem; width: 100%; justify-content: center; font-size: 1.05rem;">
-                    ✅ حفظ واعتماد درجات الفصلين للطالبة
-                </button>
             </div>
 
             <div id="students-list-tab" class="card hidden">
                 <h3 class="card-title">📋 سجل الطالبات والأرقام السرية</h3>
                 <div class="table-responsive">
-                    <table style="min-width: 480px;">
+                    <table style="min-width: 540px;">
                         <thead>
                             <tr>
                                 <th>الاسم الرباعي</th>
+                                <th>المرحلة / الصف</th>
                                 <th>الرقم السري</th>
-                                <th>حالة الدرجات</th>
                                 <th>إجراء</th>
                             </tr>
                         </thead>
@@ -693,12 +794,13 @@
 
         let studentsDB = JSON.parse(localStorage.getItem('arwa_school_students')) || [];
         let currentSelectedStudentId = null;
+        let activeTerm = 'term1';
 
         window.onload = function() {
             updateDates();
             updateVisitorsCounter();
             generateNewPin();
-            renderBothTermsTables();
+            renderActiveTermTable();
         };
 
         function updateDates() {
@@ -769,10 +871,7 @@
             document.getElementById(tabId).classList.remove('hidden');
 
             if (tabId === 'students-list-tab') renderStudentsList();
-            if (tabId === 'enter-grades-tab') {
-                const student = studentsDB.find(s => s.id === currentSelectedStudentId);
-                renderBothTermsTables(student ? student.grades : {});
-            }
+            if (tabId === 'enter-grades-tab') renderActiveTermTable();
         }
 
         function generateNewPin() {
@@ -785,11 +884,14 @@
 
         function saveNewStudent() {
             const name = document.getElementById('new-student-name').value.trim();
+            const stage = document.getElementById('new-student-stage').value;
+            const studentClass = document.getElementById('new-student-class').value;
             const pin = document.getElementById('generated-pin').value;
             const alertBox = document.getElementById('add-student-alert');
 
-            if (name.split(/\s+/).length < 2) {
-                alert('يرجى إدخال الاسم الرباعي للطالبة بشكل صحيح.');
+            const nameParts = name.split(/\s+/).filter(Boolean);
+            if (nameParts.length < 4) {
+                alert('يرجى إدخال الاسم الرباعي للطالبة كاملاً (4 كلمات).');
                 return;
             }
 
@@ -801,6 +903,8 @@
             const newStudent = {
                 id: Date.now().toString(),
                 name: name,
+                stage: stage,
+                className: studentClass,
                 pin: pin,
                 grades: {
                     term1: {},
@@ -811,14 +915,15 @@
             studentsDB.push(newStudent);
             localStorage.setItem('arwa_school_students', JSON.stringify(studentsDB));
 
-            alertBox.innerHTML = `✅ تم تسجيل الطالبة <strong>${name}</strong> بنجاح! الرقم السري الخاص بها هو: <strong>${pin}</strong>`;
+            alertBox.innerHTML = `✅ تم تسجيل الطالبة <strong>${name}</strong> (${stage} - الصف ${studentClass}) بنجاح! الرقم السري: <strong>${pin}</strong>`;
             alertBox.style.display = 'block';
 
             document.getElementById('new-student-name').value = '';
             generateNewPin();
         }
 
-        function handleNameAutocomplete(query, listId, isGradeSelection = false) {
+        // اقتراح الاسم كاملاً بمجرد كتابة أول 3 أحرف
+        function handleNameAutocomplete(query, listId) {
             const listEl = document.getElementById(listId);
             const cleanQuery = query.trim();
 
@@ -838,14 +943,11 @@
             matches.forEach(student => {
                 const div = document.createElement('div');
                 div.className = 'suggestion-item';
-                div.innerHTML = `<span>${student.name}</span> <small style="color:#64748b;">(${student.pin})</small>`;
+                const metaText = `${student.stage || ''} - ${student.className || ''}`;
+                div.innerHTML = `<span>${student.name}</span> <small style="color:#64748b;">${metaText}</small>`;
 
                 div.onclick = () => {
-                    if (isGradeSelection) {
-                        selectStudentForGrading(student);
-                    } else {
-                        document.getElementById('new-student-name').value = student.name;
-                    }
+                    selectStudentForGrading(student);
                     listEl.style.display = 'none';
                 };
                 listEl.appendChild(div);
@@ -857,53 +959,87 @@
         function selectStudentForGrading(student) {
             currentSelectedStudentId = student.id;
             document.getElementById('grade-student-search').value = student.name;
+            if (student.stage) document.getElementById('grade-student-stage').value = student.stage;
+            if (student.className) document.getElementById('grade-student-class').value = student.className;
 
+            updateSelectedBanner(student);
+            renderActiveTermTable();
+        }
+
+        function onStageOrClassChange() {
+            if (!currentSelectedStudentId) return;
+            const student = studentsDB.find(s => s.id === currentSelectedStudentId);
+            if (!student) return;
+
+            student.stage = document.getElementById('grade-student-stage').value;
+            student.className = document.getElementById('grade-student-class').value;
+            localStorage.setItem('arwa_school_students', JSON.stringify(studentsDB));
+            updateSelectedBanner(student);
+        }
+
+        function updateSelectedBanner(student) {
             const banner = document.getElementById('selected-student-banner');
             banner.classList.remove('hidden');
             document.getElementById('banner-name').textContent = student.name;
-
-            renderBothTermsTables(student.grades || {});
+            const stageVal = document.getElementById('grade-student-stage').value;
+            const classVal = document.getElementById('grade-student-class').value;
+            document.getElementById('banner-meta').textContent = `${stageVal} - الصف ${classVal}`;
         }
 
-        function renderBothTermsTables(existingGrades = {}) {
-            renderSingleTermTable('admin-term1-body', existingGrades.term1 || {});
-            renderSingleTermTable('admin-term2-body', existingGrades.term2 || {});
+        function selectActiveTerm(termKey) {
+            activeTerm = termKey;
+            const btn1 = document.getElementById('btn-term-1');
+            const btn2 = document.getElementById('btn-term-2');
+            const header = document.getElementById('active-term-header');
+            const title = document.getElementById('active-term-title');
+            const table = document.getElementById('admin-grades-table');
+
+            if (termKey === 'term1') {
+                btn1.classList.add('active-t1');
+                btn2.classList.remove('active-t2');
+                header.classList.remove('term-2');
+                table.classList.remove('term-2-table');
+                title.textContent = '📘 رصد درجات الفصل الدراسي الأول';
+            } else {
+                btn2.classList.add('active-t2');
+                btn1.classList.remove('active-t1');
+                header.classList.add('term-2');
+                table.classList.add('term-2-table');
+                title.textContent = '📗 رصد درجات الفصل الدراسي الثاني';
+            }
+
+            renderActiveTermTable();
         }
 
-        function renderSingleTermTable(tbodyId, termGrades) {
-            const tbody = document.getElementById(tbodyId);
+        function renderActiveTermTable() {
+            const month = document.getElementById('gregorian-month-select').value;
+            document.getElementById('col-assessment-label').textContent = `محصلة الشهر (${month})`;
+            document.getElementById('col-exam-label').textContent = `اختبار الشهر (${month})`;
+
+            const student = studentsDB.find(s => s.id === currentSelectedStudentId);
+            const monthGrades = student?.grades?.[activeTerm]?.months?.[month] || {};
+
+            const tbody = document.getElementById('admin-subjects-body');
             tbody.innerHTML = '';
 
             SUBJECTS.forEach(subject => {
-                const g = termGrades[subject] || {};
-                const w1 = g.work1 ?? '';
-                const e1 = g.exam1 ?? '';
-                const w2 = g.work2 ?? '';
-                const e2 = g.exam2 ?? '';
-                const hasAny = (w1 !== '' || e1 !== '' || w2 !== '' || e2 !== '');
-                const totalVal = hasAny ? (Number(w1) + Number(e1) + Number(w2) + Number(e2)) : 0;
+                const g = monthGrades[subject] || {};
+                const assessVal = g.assessment ?? '';
+                const examVal = g.exam ?? '';
+                const hasAny = (assessVal !== '' || examVal !== '');
+                const totalVal = hasAny ? (Number(assessVal) + Number(examVal)) : 0;
 
                 const tr = document.createElement('tr');
                 tr.innerHTML = `
                     <td style="font-weight: 700; text-align: right; white-space: nowrap;">${subject}</td>
                     <td>
-                        <input type="number" min="0" max="100" class="grade-input w1-input" 
-                               data-subject="${subject}" value="${w1}" 
+                        <input type="number" min="0" max="100" class="grade-input assess-input" 
+                               data-subject="${subject}" value="${assessVal}" 
                                oninput="calculateRowTotal(this)" placeholder="0">
                     </td>
                     <td>
-                        <input type="number" min="0" max="100" class="grade-input e1-input" 
-                               data-subject="${subject}" value="${e1}" 
-                               oninput="calculateRowTotal(this)" placeholder="0">
-                    </td>
-                    <td>
-                        <input type="number" min="0" max="100" class="grade-input w2-input" 
-                               data-subject="${subject}" value="${w2}" 
-                               oninput="calculateRowTotal(this)" placeholder="0">
-                    </td>
-                    <td>
-                        <input type="number" min="0" max="100" class="grade-input e2-input" 
-                               data-subject="${subject}" value="${e2}" 
+                        <input type="number" min="0" max="100" class="grade-input exam-input" 
+                               data-subject="${subject}" value="${examVal}" 
                                oninput="calculateRowTotal(this)" placeholder="0">
                     </td>
                     <td class="total-cell row-total">${totalVal}</td>
@@ -914,62 +1050,62 @@
 
         function calculateRowTotal(inputEl) {
             const row = inputEl.closest('tr');
-            const w1 = Number(row.querySelector('.w1-input').value) || 0;
-            const e1 = Number(row.querySelector('.e1-input').value) || 0;
-            const w2 = Number(row.querySelector('.w2-input').value) || 0;
-            const e2 = Number(row.querySelector('.e2-input').value) || 0;
-            row.querySelector('.row-total').textContent = w1 + e1 + w2 + e2;
-        }
-
-        function collectTermGrades(tbodyId) {
-            const rows = document.querySelectorAll(`#${tbodyId} tr`);
-            const termData = {};
-
-            rows.forEach(row => {
-                const subject = row.querySelector('.w1-input').dataset.subject;
-                const w1Val = row.querySelector('.w1-input').value;
-                const e1Val = row.querySelector('.e1-input').value;
-                const w2Val = row.querySelector('.w2-input').value;
-                const e2Val = row.querySelector('.e2-input').value;
-
-                if (w1Val !== '' || e1Val !== '' || w2Val !== '' || e2Val !== '') {
-                    const work1 = Number(w1Val) || 0;
-                    const exam1 = Number(e1Val) || 0;
-                    const work2 = Number(w2Val) || 0;
-                    const exam2 = Number(e2Val) || 0;
-                    termData[subject] = {
-                        work1: work1,
-                        exam1: exam1,
-                        work2: work2,
-                        exam2: exam2,
-                        total: work1 + exam1 + work2 + exam2
-                    };
-                }
-            });
-
-            return termData;
+            const assess = Number(row.querySelector('.assess-input').value) || 0;
+            const exam = Number(row.querySelector('.exam-input').value) || 0;
+            row.querySelector('.row-total').textContent = assess + exam;
         }
 
         function saveStudentGrades() {
             if (!currentSelectedStudentId) {
-                alert('يرجى البحث عن اسم الطالبة واختيارها من القائمة أولاً!');
+                alert('يرجى كتابة أول 3 أحرف من اسم الطالبة واختيار الاسم الكامل من القائمة أولاً!');
                 return;
             }
 
             const studentIndex = studentsDB.findIndex(s => s.id === currentSelectedStudentId);
             if (studentIndex === -1) return;
 
-            const term1Data = collectTermGrades('admin-term1-body');
-            const term2Data = collectTermGrades('admin-term2-body');
+            const stage = document.getElementById('grade-student-stage').value;
+            const studentClass = document.getElementById('grade-student-class').value;
+            const month = document.getElementById('gregorian-month-select').value;
 
-            studentsDB[studentIndex].grades = {
-                term1: term1Data,
-                term2: term2Data
-            };
+            const rows = document.querySelectorAll('#admin-subjects-body tr');
+            const monthData = {};
+
+            rows.forEach(row => {
+                const subject = row.querySelector('.assess-input').dataset.subject;
+                const assessRaw = row.querySelector('.assess-input').value;
+                const examRaw = row.querySelector('.exam-input').value;
+
+                if (assessRaw !== '' || examRaw !== '') {
+                    const assessment = Number(assessRaw) || 0;
+                    const exam = Number(examRaw) || 0;
+                    monthData[subject] = {
+                        assessment: assessment,
+                        exam: exam,
+                        total: assessment + exam
+                    };
+                }
+            });
+
+            if (!studentsDB[studentIndex].grades) {
+                studentsDB[studentIndex].grades = { term1: { months: {} }, term2: { months: {} } };
+            }
+            if (!studentsDB[studentIndex].grades[activeTerm]) {
+                studentsDB[studentIndex].grades[activeTerm] = { months: {} };
+            }
+            if (!studentsDB[studentIndex].grades[activeTerm].months) {
+                studentsDB[studentIndex].grades[activeTerm].months = {};
+            }
+
+            studentsDB[studentIndex].stage = stage;
+            studentsDB[studentIndex].className = studentClass;
+            studentsDB[studentIndex].grades[activeTerm].months[month] = monthData;
+
             localStorage.setItem('arwa_school_students', JSON.stringify(studentsDB));
 
+            const termLabel = activeTerm === 'term1' ? 'الفصل الدراسي الأول' : 'الفصل الدراسي الثاني';
             const alertBox = document.getElementById('grades-alert');
-            alertBox.textContent = `✅ تم حفظ درجات الفصلين للطالبة (${studentsDB[studentIndex].name}) بنجاح!`;
+            alertBox.textContent = `✅ تم حفظ درجات (${studentsDB[studentIndex].name}) - ${termLabel} - شهر ${month} بنجاح!`;
             alertBox.style.display = 'block';
             setTimeout(() => alertBox.style.display = 'none', 4000);
         }
@@ -984,23 +1120,12 @@
             }
 
             studentsDB.forEach(student => {
-                const t1Count = student.grades?.term1 ? Object.keys(student.grades.term1).length : 0;
-                const t2Count = student.grades?.term2 ? Object.keys(student.grades.term2).length : 0;
-
-                let statusHtml = '<span style="color:#94a3b8;">لم ترصد بعد</span>';
-                if (t1Count > 0 && t2Count > 0) {
-                    statusHtml = '<span style="color:var(--success);font-weight:bold;">ف1 + ف2 ✓</span>';
-                } else if (t1Count > 0) {
-                    statusHtml = '<span style="color:var(--primary);font-weight:bold;">ف1 فقط ✓</span>';
-                } else if (t2Count > 0) {
-                    statusHtml = '<span style="color:var(--secondary);font-weight:bold;">ف2 فقط ✓</span>';
-                }
-
+                const meta = `${student.stage || 'غير محدد'} - ${student.className || 'غير محدد'}`;
                 const tr = document.createElement('tr');
                 tr.innerHTML = `
                     <td style="font-weight:700;">${student.name}</td>
+                    <td>${meta}</td>
                     <td style="font-family: monospace; font-size: 1.05rem; font-weight: bold; color: var(--primary);">${student.pin}</td>
-                    <td>${statusHtml}</td>
                     <td>
                         <button class="btn btn-danger" style="padding: 0.3rem 0.7rem; font-size:0.8rem;" onclick="deleteStudent('${student.id}')">حذف</button>
                     </td>
@@ -1017,30 +1142,53 @@
             }
         }
 
-        function renderVisitorTermTable(tbodyId, termGrades) {
+        function buildTermSummaryFromMonths(monthsObj) {
+            const monthNames = Object.keys(monthsObj || {});
+            const result = {};
+            SUBJECTS.forEach(subject => {
+                let sumAssess = 0;
+                let sumExam = 0;
+                monthNames.forEach(m => {
+                    const g = monthsObj[m]?.[subject];
+                    if (g) {
+                        sumAssess += Number(g.assessment) || 0;
+                        sumExam += Number(g.exam) || 0;
+                    }
+                });
+                result[subject] = {
+                    assessment: sumAssess,
+                    exam: sumExam,
+                    total: sumAssess + sumExam
+                };
+            });
+            return { result, monthsCount: monthNames.length };
+        }
+
+        function renderVisitorTermTable(tbodyId, monthsObj) {
             const tbody = document.getElementById(tbodyId);
             tbody.innerHTML = '';
             let termTotal = 0;
 
+            const { result, monthsCount } = buildTermSummaryFromMonths(monthsObj);
+
             SUBJECTS.forEach(subject => {
-                const g = termGrades[subject] || { work1: 0, exam1: 0, work2: 0, exam2: 0, total: 0 };
+                const g = result[subject];
                 termTotal += g.total;
 
                 const tr = document.createElement('tr');
                 tr.innerHTML = `
                     <td style="font-weight:700; text-align:right; white-space:nowrap;">${subject}</td>
-                    <td>${g.work1}</td>
-                    <td>${g.exam1}</td>
-                    <td>${g.work2}</td>
-                    <td>${g.exam2}</td>
+                    <td>${g.assessment}</td>
+                    <td>${g.exam}</td>
                     <td class="total-cell">${g.total}</td>
                 `;
                 tbody.appendChild(tr);
             });
 
-            return termTotal;
+            return { termTotal, monthsCount };
         }
 
+        // لا تظهر النتيجة إلا إذا كتب الاسم رباعي (4 كلمات) والرقم السري الصحيح معاً
         function searchResult() {
             const inputName = document.getElementById('search-name').value.trim();
             const inputPin = document.getElementById('search-pin').value.trim();
@@ -1050,8 +1198,15 @@
             alertBox.style.display = 'none';
             resultBox.classList.add('hidden');
 
+            const nameParts = inputName.split(/\s+/).filter(Boolean);
             if (!inputName || !inputPin) {
-                alertBox.textContent = '⚠️ يرجى إدخال الاسم الرباعي والرقم السري معاً.';
+                alertBox.textContent = '❌ مرفوض: يجب إدخال الاسم الرباعي والرقم السري معاً.';
+                alertBox.style.display = 'block';
+                return;
+            }
+
+            if (nameParts.length < 4) {
+                alertBox.textContent = '❌ مرفوض: يجب كتابة الاسم الرباعي كاملاً (أربعة أسماء) مع الرقم السري الصحيح.';
                 alertBox.style.display = 'block';
                 return;
             }
@@ -1059,36 +1214,42 @@
             const student = studentsDB.find(s => s.name === inputName && s.pin === inputPin);
 
             if (!student) {
-                alertBox.textContent = '❌ البيانات غير متطابقة! تأكد من كتابة الاسم الرباعي والرقم السري بشكل صحيح.';
+                alertBox.textContent = '❌ مرفوض: الاسم الرباعي أو الرقم السري غير صحيح.';
                 alertBox.style.display = 'block';
                 return;
             }
 
-            const t1Grades = student.grades?.term1 || {};
-            const t2Grades = student.grades?.term2 || {};
+            const t1Months = student.grades?.term1?.months || {};
+            const t2Months = student.grades?.term2?.months || {};
 
-            if (Object.keys(t1Grades).length === 0 && Object.keys(t2Grades).length === 0) {
-                alertBox.textContent = 'ℹ️ تم العثور على الطالبة، ولكن لم يتم رصد درجاتها من قبل الإدارة بعد.';
+            const hasT1 = Object.keys(t1Months).length > 0;
+            const hasT2 = Object.keys(t2Months).length > 0;
+
+            if (!hasT1 && !hasT2) {
+                alertBox.textContent = 'ℹ️ تم التحقق من البيانات، ولكن لم يتم رصد درجات بعد.';
                 alertBox.style.display = 'block';
                 return;
             }
 
             document.getElementById('res-student-name').textContent = student.name;
+            document.getElementById('res-student-meta').textContent = `${student.stage || 'مدرسة أروى'} - الصف ${student.className || ''}`;
 
-            const maxPerTerm = SUBJECTS.length * 100;
-            const total1 = renderVisitorTermTable('res-term1-body', t1Grades);
-            const total2 = renderVisitorTermTable('res-term2-body', t2Grades);
+            const t1 = renderVisitorTermTable('res-term1-body', t1Months);
+            const t2 = renderVisitorTermTable('res-term2-body', t2Months);
 
-            const percent1 = ((total1 / maxPerTerm) * 100).toFixed(1);
-            const percent2 = ((total2 / maxPerTerm) * 100).toFixed(1);
+            const maxT1 = Math.max(t1.monthsCount, 1) * SUBJECTS.length * 100;
+            const maxT2 = Math.max(t2.monthsCount, 1) * SUBJECTS.length * 100;
 
-            document.getElementById('res-term1-total').textContent = `${total1} / ${maxPerTerm}`;
+            const percent1 = t1.monthsCount > 0 ? ((t1.termTotal / maxT1) * 100).toFixed(1) : '0.0';
+            const percent2 = t2.monthsCount > 0 ? ((t2.termTotal / maxT2) * 100).toFixed(1) : '0.0';
+
+            document.getElementById('res-term1-total').textContent = `${t1.termTotal}`;
             document.getElementById('res-term1-percent').textContent = `${percent1}%`;
 
-            document.getElementById('res-term2-total').textContent = `${total2} / ${maxPerTerm}`;
+            document.getElementById('res-term2-total').textContent = `${t2.termTotal}`;
             document.getElementById('res-term2-percent').textContent = `${percent2}%`;
 
-            document.getElementById('res-grand-total').textContent = `${total1 + total2} / ${maxPerTerm * 2}`;
+            document.getElementById('res-grand-total').textContent = `${t1.termTotal + t2.termTotal}`;
 
             resultBox.classList.remove('hidden');
         }
