@@ -34,7 +34,7 @@
         header {
             background: linear-gradient(135deg, var(--primary), #1e40af);
             color: white;
-            padding: 1.2rem 2rem;
+            padding: 1.2rem 1.5rem;
             box-shadow: 0 4px 12px rgba(0,0,0,0.1);
         }
 
@@ -51,33 +51,34 @@
         .school-brand {
             display: flex;
             align-items: center;
-            gap: 15px;
+            gap: 12px;
         }
 
         .school-logo {
-            width: 52px;
-            height: 52px;
+            width: 50px;
+            height: 50px;
             background: white;
             color: var(--primary);
             border-radius: 50%;
             display: flex;
             align-items: center;
             justify-content: center;
-            font-size: 1.7rem;
+            font-size: 1.6rem;
             font-weight: 800;
             box-shadow: 0 2px 8px rgba(0,0,0,0.2);
+            flex-shrink: 0;
         }
 
         .dates-box {
             background: rgba(255, 255, 255, 0.15);
-            padding: 0.6rem 1.2rem;
+            padding: 0.55rem 1rem;
             border-radius: 10px;
-            font-size: 0.9rem;
+            font-size: 0.88rem;
             backdrop-filter: blur(5px);
             border: 1px solid rgba(255,255,255,0.2);
         }
 
-        /* واجهة الموقع بالصورة المرفقة */
+        /* واجهة الموقع بالصورة */
         .hero-section {
             max-width: 1000px;
             margin: 1.25rem auto 0;
@@ -103,7 +104,7 @@
         nav {
             background: white;
             border-bottom: 1px solid var(--border);
-            padding: 0.75rem 2rem;
+            padding: 0.75rem 1rem;
         }
 
         .nav-container {
@@ -112,19 +113,21 @@
             display: flex;
             justify-content: space-between;
             align-items: center;
+            gap: 10px;
+            flex-wrap: wrap;
         }
 
         .btn {
-            padding: 0.6rem 1.3rem;
+            padding: 0.6rem 1.2rem;
             border: none;
             border-radius: 8px;
             cursor: pointer;
             font-weight: 700;
-            font-size: 0.95rem;
+            font-size: 0.92rem;
             transition: all 0.2s;
             display: inline-flex;
             align-items: center;
-            gap: 8px;
+            gap: 6px;
         }
 
         .btn-primary { background: var(--primary); color: white; }
@@ -144,49 +147,78 @@
         .card {
             background: var(--card);
             border-radius: 14px;
-            padding: 2rem;
+            padding: 1.5rem;
             box-shadow: 0 4px 20px rgba(0,0,0,0.05);
             border: 1px solid #e2e8f0;
             margin-bottom: 1.5rem;
         }
 
         .card-title {
-            font-size: 1.4rem;
+            font-size: 1.3rem;
             color: var(--primary);
-            margin-bottom: 1.5rem;
+            margin-bottom: 1.25rem;
             padding-bottom: 0.75rem;
             border-bottom: 2px solid #e2e8f0;
             display: flex;
             align-items: center;
-            gap: 10px;
+            gap: 8px;
+        }
+
+        .term-header {
+            background: linear-gradient(135deg, #eff6ff, #dbeafe);
+            border-right: 5px solid var(--primary);
+            padding: 0.85rem 1.1rem;
+            border-radius: 8px;
+            margin: 1.5rem 0 0.75rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+        }
+
+        .term-header.term-2 {
+            background: linear-gradient(135deg, #f0fdfa, #ccfbf1);
+            border-right-color: var(--secondary);
+        }
+
+        .term-header h4 {
+            font-size: 1.15rem;
+            color: var(--primary);
+            font-weight: 800;
+        }
+
+        .term-header.term-2 h4 {
+            color: var(--secondary);
         }
 
         .form-grid {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-            gap: 1.2rem;
-            margin-bottom: 1.5rem;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 1.1rem;
+            margin-bottom: 1.25rem;
         }
 
         .form-group {
             display: flex;
             flex-direction: column;
-            gap: 0.5rem;
+            gap: 0.45rem;
             position: relative;
         }
 
         label {
             font-weight: 700;
-            font-size: 0.95rem;
+            font-size: 0.92rem;
             color: #334155;
         }
 
         input, select {
-            padding: 0.75rem 1rem;
+            padding: 0.7rem 0.9rem;
             border: 1.5px solid var(--border);
             border-radius: 8px;
-            font-size: 1rem;
+            font-size: 0.98rem;
             transition: border-color 0.2s;
+            width: 100%;
         }
 
         input:focus, select:focus {
@@ -210,7 +242,7 @@
         }
 
         .suggestion-item {
-            padding: 0.75rem 1rem;
+            padding: 0.7rem 1rem;
             cursor: pointer;
             border-bottom: 1px solid #f1f5f9;
             display: flex;
@@ -224,16 +256,16 @@
 
         .admin-tabs {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-            gap: 1rem;
-            margin-bottom: 2rem;
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            gap: 0.9rem;
+            margin-bottom: 1.5rem;
         }
 
         .tab-card {
             background: white;
             border: 2px solid var(--border);
             border-radius: 12px;
-            padding: 1.2rem;
+            padding: 1.1rem;
             text-align: center;
             cursor: pointer;
             transition: all 0.2s;
@@ -246,27 +278,43 @@
         }
 
         .tab-icon {
-            font-size: 2rem;
-            margin-bottom: 0.5rem;
+            font-size: 1.8rem;
+            margin-bottom: 0.4rem;
             display: block;
+        }
+
+        /* حاوية التمرير الأفقي للجداول على الهاتف لمنع الخروج عن الإطار */
+        .table-responsive {
+            width: 100%;
+            overflow-x: auto;
+            -webkit-overflow-scrolling: touch;
+            border-radius: 8px;
+            border: 1px solid var(--border);
+            margin-top: 0.75rem;
         }
 
         table {
             width: 100%;
+            min-width: 580px;
             border-collapse: collapse;
-            margin-top: 1rem;
         }
 
         th, td {
-            padding: 0.85rem;
+            padding: 0.65rem 0.5rem;
             text-align: center;
             border: 1px solid var(--border);
+            font-size: 0.9rem;
         }
 
         th {
             background: var(--primary);
             color: white;
             font-weight: 700;
+            white-space: nowrap;
+        }
+
+        .term-2-table th {
+            background: var(--secondary);
         }
 
         tr:nth-child(even) {
@@ -274,20 +322,27 @@
         }
 
         .grade-input {
-            width: 85px;
+            width: 68px;
             text-align: center;
-            padding: 0.4rem;
+            padding: 0.35rem 0.25rem;
             font-weight: bold;
+            font-size: 0.92rem;
         }
 
         .total-cell {
             font-weight: 800;
             color: var(--primary);
             background: #e0e7ff;
+            white-space: nowrap;
+        }
+
+        .term-2-table .total-cell {
+            color: var(--secondary);
+            background: #ccfbf1;
         }
 
         .alert {
-            padding: 1rem;
+            padding: 0.9rem;
             border-radius: 8px;
             margin-bottom: 1rem;
             font-weight: 600;
@@ -306,6 +361,7 @@
             font-weight: 700;
             background: #dbeafe;
             color: #1e40af;
+            display: inline-block;
         }
     </style>
 </head>
@@ -316,8 +372,8 @@
             <div class="school-brand">
                 <div class="school-logo">ر</div>
                 <div>
-                    <h1 style="font-size: 1.45rem;">مدرسة أروى بنت أحمد الصليحي للبنات</h1>
-                    <p style="font-size: 0.9rem; opacity: 0.9;">البوابة الإلكترونية للنتائج والاختبارات</p>
+                    <h1 style="font-size: 1.35rem;">مدرسة أروى بنت أحمد الصليحي للبنات</h1>
+                    <p style="font-size: 0.88rem; opacity: 0.9;">البوابة الإلكترونية للنتائج والاختبارات</p>
                 </div>
             </div>
             <div class="dates-box">
@@ -334,7 +390,7 @@
         </div>
     </nav>
 
-    <!-- واجهة الموقع بالصورة المرفقة -->
+    <!-- واجهة الموقع بالصورة -->
     <div id="hero-section" class="hero-section">
         <div class="hero-box">
             <img src="images.jpeg" alt="واجهة مدرسة أروى بنت أحمد الصليحي للبنات">
@@ -343,9 +399,10 @@
 
     <div class="container">
 
+        <!-- 1. قسم زائر الموقع (الاستعلام عن النتيجة) -->
         <section id="visitor-section" class="card">
             <h2 class="card-title">🔍 الاستعلام عن درجات الطالبة</h2>
-            <p style="margin-bottom: 1.5rem; color: #64748b;">يرجى إدخال <strong>الاسم الرباعي للطالبة</strong> و <strong>الرقم السري</strong> بشكل متطابق لعرض كشف الدرجات.</p>
+            <p style="margin-bottom: 1.25rem; color: #64748b;">يرجى إدخال <strong>الاسم الرباعي للطالبة</strong> و <strong>الرقم السري</strong> بشكل متطابق لعرض كشف الدرجات.</p>
             
             <div id="visitor-alert" class="alert alert-error"></div>
 
@@ -360,36 +417,73 @@
                 </div>
             </div>
 
-            <button class="btn btn-secondary" onclick="searchResult()" style="width: 100%; justify-content: center; font-size: 1.1rem;">
+            <button class="btn btn-secondary" onclick="searchResult()" style="width: 100%; justify-content: center; font-size: 1.05rem;">
                 عرض النتيجة الآن
             </button>
 
+            <!-- نتيجة الطالبة مقسمة إلى فصل أول وفصل ثاني -->
             <div id="result-display" class="hidden" style="margin-top: 2rem; border-top: 2px dashed var(--border); padding-top: 1.5rem;">
-                <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem; background: #f8fafc; padding: 1rem; border-radius: 10px; border: 1px solid var(--border);">
+                <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 0.75rem; background: #f8fafc; padding: 1rem; border-radius: 10px; border: 1px solid var(--border);">
                     <div>
                         <h3 id="res-student-name" style="color: var(--primary);"></h3>
                         <span class="badge">مدرسة أروى بنت أحمد الصليحي للبنات</span>
                     </div>
-                    <div style="text-align: left;">
-                        <div>المجموع الكلي: <strong id="res-total-score" style="font-size: 1.2rem; color: var(--secondary);"></strong></div>
-                        <div>النسبة المئوية: <strong id="res-percentage" style="color: var(--primary);"></strong></div>
+                    <div style="font-size: 0.95rem;">
+                        <div>المجموع العام (الفصلين): <strong id="res-grand-total" style="color: var(--primary);"></strong></div>
                     </div>
                 </div>
 
-                <table>
-                    <thead>
-                        <tr>
-                            <th>المادة الدراسية</th>
-                            <th>أعمال الشهر</th>
-                            <th>الاختبار الشهري</th>
-                            <th>المجموع</th>
-                        </tr>
-                    </thead>
-                    <tbody id="res-grades-body"></tbody>
-                </table>
+                <!-- قسم نتائج الفصل الأول -->
+                <div class="term-header">
+                    <h4>📘 درجات الفصل الدراسي الأول</h4>
+                    <div style="font-size: 0.9rem; font-weight: 700;">
+                        المجموع: <span id="res-term1-total" style="color: var(--primary);">0</span> |
+                        النسبة: <span id="res-term1-percent" style="color: var(--primary);">0%</span>
+                    </div>
+                </div>
+                <div class="table-responsive">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>المادة الدراسية</th>
+                                <th>محصلة الشهر الأول</th>
+                                <th>اختبار الشهر الأول</th>
+                                <th>محصلة الشهر الثاني</th>
+                                <th>اختبار الشهر الثاني</th>
+                                <th>المجموع</th>
+                            </tr>
+                        </thead>
+                        <tbody id="res-term1-body"></tbody>
+                    </table>
+                </div>
+
+                <!-- قسم نتائج الفصل الثاني -->
+                <div class="term-header term-2">
+                    <h4>📗 درجات الفصل الدراسي الثاني</h4>
+                    <div style="font-size: 0.9rem; font-weight: 700;">
+                        المجموع: <span id="res-term2-total" style="color: var(--secondary);">0</span> |
+                        النسبة: <span id="res-term2-percent" style="color: var(--secondary);">0%</span>
+                    </div>
+                </div>
+                <div class="table-responsive">
+                    <table class="term-2-table">
+                        <thead>
+                            <tr>
+                                <th>المادة الدراسية</th>
+                                <th>محصلة الشهر الأول</th>
+                                <th>اختبار الشهر الأول</th>
+                                <th>محصلة الشهر الثاني</th>
+                                <th>اختبار الشهر الثاني</th>
+                                <th>المجموع</th>
+                            </tr>
+                        </thead>
+                        <tbody id="res-term2-body"></tbody>
+                    </table>
+                </div>
             </div>
         </section>
 
+        <!-- 2. نافذة تسجيل دخول الأدمن -->
         <section id="admin-login-section" class="card hidden" style="max-width: 450px; margin: 2rem auto;">
             <h2 class="card-title">🔐 تسجيل دخول الإدارة</h2>
             <div id="login-alert" class="alert alert-error">البريد الإلكتروني أو كلمة المرور غير صحيحة!</div>
@@ -407,9 +501,10 @@
             </div>
         </section>
 
+        <!-- 3. لوحة تحكم الأدمن -->
         <section id="admin-dashboard" class="hidden">
-            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.5rem;">
-                <h2 style="color: var(--primary);">⚙️ لوحة تحكم مدرسة أروى</h2>
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.5rem; flex-wrap: wrap; gap: 10px;">
+                <h2 style="color: var(--primary); font-size: 1.35rem;">⚙️ لوحة تحكم مدرسة أروى</h2>
                 <button class="btn btn-danger" onclick="logoutAdmin()">تسجيل خروج</button>
             </div>
 
@@ -428,6 +523,7 @@
                 </div>
             </div>
 
+            <!-- التبويب الأول: إضافة طالبة -->
             <div id="add-student-tab" class="card">
                 <h3 class="card-title">👩‍🎓 تسجيل طالبة جديدة وتوليد رقم سري</h3>
                 <div id="add-student-alert" class="alert alert-success"></div>
@@ -451,55 +547,89 @@
                 <button class="btn btn-secondary" onclick="saveNewStudent()">💾 حفظ بيانات الطالبة</button>
             </div>
 
+            <!-- التبويب الثاني: إدخال الدرجات (مقسم إلى قسم الفصل الأول وقسم الفصل الثاني) -->
             <div id="enter-grades-tab" class="card hidden">
                 <h3 class="card-title">📝 رصد درجات المواد الدراسية</h3>
                 
-                <div class="form-group" style="margin-bottom: 1.5rem;">
+                <div class="form-group" style="margin-bottom: 1.25rem;">
                     <label>ابحث عن اسم الطالبة (اكتب أول 3 أحرف):</label>
                     <input type="text" id="grade-student-search" placeholder="اكتب أول 3 أحرف من اسم الطالبة..." oninput="handleNameAutocomplete(this.value, 'grade-suggestions', true)">
                     <div id="grade-suggestions" class="suggestions-list"></div>
                 </div>
 
-                <div id="selected-student-banner" class="hidden" style="background: #eff6ff; padding: 1rem; border-radius: 8px; margin-bottom: 1rem; border: 1px solid #bfdbfe; display: flex; justify-content: space-between; align-items: center;">
+                <div id="selected-student-banner" class="hidden" style="background: #eff6ff; padding: 0.9rem; border-radius: 8px; margin-bottom: 1rem; border: 1px solid #bfdbfe; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px;">
                     <div>
                         <span>الطالبة المحددة: </span>
-                        <strong id="banner-name" style="color: var(--primary); font-size: 1.1rem;"></strong>
+                        <strong id="banner-name" style="color: var(--primary); font-size: 1.05rem;"></strong>
                     </div>
                     <span class="badge">مدرسة أروى</span>
                 </div>
 
                 <div id="grades-alert" class="alert alert-success"></div>
 
-                <table>
-                    <thead>
-                        <tr>
-                            <th style="width: 40%;">المادة الدراسية</th>
-                            <th>أعمال الشهر</th>
-                            <th>الاختبار الشهري</th>
-                            <th>المجموع</th>
-                        </tr>
-                    </thead>
-                    <tbody id="admin-subjects-body"></tbody>
-                </table>
+                <!-- قسم الفصل الأول -->
+                <div class="term-header">
+                    <h4>📘 القسم الأول: الفصل الدراسي الأول</h4>
+                    <span style="font-size: 0.85rem; color: #334155;">اسحب الجدول أفقياً على الهاتف لرؤية جميع الخانات</span>
+                </div>
+                <div class="table-responsive">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th style="min-width: 120px;">المادة الدراسية</th>
+                                <th>محصلة الشهر الأول</th>
+                                <th>اختبار الشهر الأول</th>
+                                <th>محصلة الشهر الثاني</th>
+                                <th>اختبار الشهر الثاني</th>
+                                <th>المجموع</th>
+                            </tr>
+                        </thead>
+                        <tbody id="admin-term1-body"></tbody>
+                    </table>
+                </div>
 
-                <button class="btn btn-primary" onclick="saveStudentGrades()" style="margin-top: 1.5rem; width: 100%; justify-content: center; font-size: 1.1rem;">
-                    ✅ حفظ واعتماد درجات الطالبة
+                <!-- قسم الفصل الثاني -->
+                <div class="term-header term-2">
+                    <h4>📗 القسم الثاني: الفصل الدراسي الثاني</h4>
+                    <span style="font-size: 0.85rem; color: #334155;">اسحب الجدول أفقياً على الهاتف لرؤية جميع الخانات</span>
+                </div>
+                <div class="table-responsive">
+                    <table class="term-2-table">
+                        <thead>
+                            <tr>
+                                <th style="min-width: 120px;">المادة الدراسية</th>
+                                <th>محصلة الشهر الأول</th>
+                                <th>اختبار الشهر الأول</th>
+                                <th>محصلة الشهر الثاني</th>
+                                <th>اختبار الشهر الثاني</th>
+                                <th>المجموع</th>
+                            </tr>
+                        </thead>
+                        <tbody id="admin-term2-body"></tbody>
+                    </table>
+                </div>
+
+                <button class="btn btn-primary" onclick="saveStudentGrades()" style="margin-top: 1.5rem; width: 100%; justify-content: center; font-size: 1.05rem;">
+                    ✅ حفظ واعتماد درجات الفصلين للطالبة
                 </button>
             </div>
 
+            <!-- التبويب الثالث: قائمة الطالبات -->
             <div id="students-list-tab" class="card hidden">
                 <h3 class="card-title">📋 سجل الطالبات والأرقام السرية</h3>
-                <table>
-                    <thead>
-                        <tr>
-                            <th>الاسم الرباعي</th>
-                            <th>الرقم السري</th>
-                            <th>حالة الدرجات</th>
-                            <th>إجراء</th>
-                        </tr>
-                    </thead>
-                    <tbody id="all-students-body"></tbody>
-                </table>
+                <div class="table-responsive">
+                    <table style="min-width: 480px;">
+                        <thead>
+                            <tr>
+                                <th>الاسم الرباعي</th>
+                                <th>الرقم السري</th>
+                                <th>حالة الدرجات</th>
+                                <th>إجراء</th>
+                            </tr>
+                        </thead>
+                        <tbody id="all-students-body"></tbody>
+                    </table>
+                </div>
             </div>
 
         </section>
@@ -526,7 +656,7 @@
         window.onload = function() {
             updateDates();
             generateNewPin();
-            renderSubjectsTable();
+            renderBothTermsTables();
         };
 
         function updateDates() {
@@ -590,7 +720,10 @@
             document.getElementById(tabId).classList.remove('hidden');
 
             if (tabId === 'students-list-tab') renderStudentsList();
-            if (tabId === 'enter-grades-tab') renderSubjectsTable();
+            if (tabId === 'enter-grades-tab') {
+                const student = studentsDB.find(s => s.id === currentSelectedStudentId);
+                renderBothTermsTables(student ? student.grades : {});
+            }
         }
 
         function generateNewPin() {
@@ -620,7 +753,10 @@
                 id: Date.now().toString(),
                 name: name,
                 pin: pin,
-                grades: {}
+                grades: {
+                    term1: {},
+                    term2: {}
+                }
             };
 
             studentsDB.push(newStudent);
@@ -677,29 +813,49 @@
             banner.classList.remove('hidden');
             document.getElementById('banner-name').textContent = student.name;
 
-            renderSubjectsTable(student.grades);
+            renderBothTermsTables(student.grades || {});
         }
 
-        function renderSubjectsTable(existingGrades = {}) {
-            const tbody = document.getElementById('admin-subjects-body');
+        // بناء جدولي الفصل الأول والفصل الثاني
+        function renderBothTermsTables(existingGrades = {}) {
+            renderSingleTermTable('admin-term1-body', existingGrades.term1 || {});
+            renderSingleTermTable('admin-term2-body', existingGrades.term2 || {});
+        }
+
+        function renderSingleTermTable(tbodyId, termGrades) {
+            const tbody = document.getElementById(tbodyId);
             tbody.innerHTML = '';
 
             SUBJECTS.forEach(subject => {
-                const workVal = existingGrades[subject]?.work ?? '';
-                const examVal = existingGrades[subject]?.exam ?? '';
-                const totalVal = (workVal !== '' || examVal !== '') ? (Number(workVal) + Number(examVal)) : 0;
+                const g = termGrades[subject] || {};
+                const w1 = g.work1 ?? '';
+                const e1 = g.exam1 ?? '';
+                const w2 = g.work2 ?? '';
+                const e2 = g.exam2 ?? '';
+                const hasAny = (w1 !== '' || e1 !== '' || w2 !== '' || e2 !== '');
+                const totalVal = hasAny ? (Number(w1) + Number(e1) + Number(w2) + Number(e2)) : 0;
 
                 const tr = document.createElement('tr');
                 tr.innerHTML = `
-                    <td style="font-weight: 700; text-align: right;">${subject}</td>
+                    <td style="font-weight: 700; text-align: right; white-space: nowrap;">${subject}</td>
                     <td>
-                        <input type="number" min="0" max="100" class="grade-input work-input" 
-                               data-subject="${subject}" value="${workVal}" 
+                        <input type="number" min="0" max="100" class="grade-input w1-input" 
+                               data-subject="${subject}" value="${w1}" 
                                oninput="calculateRowTotal(this)" placeholder="0">
                     </td>
                     <td>
-                        <input type="number" min="0" max="100" class="grade-input exam-input" 
-                               data-subject="${subject}" value="${examVal}" 
+                        <input type="number" min="0" max="100" class="grade-input e1-input" 
+                               data-subject="${subject}" value="${e1}" 
+                               oninput="calculateRowTotal(this)" placeholder="0">
+                    </td>
+                    <td>
+                        <input type="number" min="0" max="100" class="grade-input w2-input" 
+                               data-subject="${subject}" value="${w2}" 
+                               oninput="calculateRowTotal(this)" placeholder="0">
+                    </td>
+                    <td>
+                        <input type="number" min="0" max="100" class="grade-input e2-input" 
+                               data-subject="${subject}" value="${e2}" 
                                oninput="calculateRowTotal(this)" placeholder="0">
                     </td>
                     <td class="total-cell row-total">${totalVal}</td>
@@ -710,9 +866,40 @@
 
         function calculateRowTotal(inputEl) {
             const row = inputEl.closest('tr');
-            const work = Number(row.querySelector('.work-input').value) || 0;
-            const exam = Number(row.querySelector('.exam-input').value) || 0;
-            row.querySelector('.row-total').textContent = work + exam;
+            const w1 = Number(row.querySelector('.w1-input').value) || 0;
+            const e1 = Number(row.querySelector('.e1-input').value) || 0;
+            const w2 = Number(row.querySelector('.w2-input').value) || 0;
+            const e2 = Number(row.querySelector('.e2-input').value) || 0;
+            row.querySelector('.row-total').textContent = w1 + e1 + w2 + e2;
+        }
+
+        function collectTermGrades(tbodyId) {
+            const rows = document.querySelectorAll(`#${tbodyId} tr`);
+            const termData = {};
+
+            rows.forEach(row => {
+                const subject = row.querySelector('.w1-input').dataset.subject;
+                const w1Val = row.querySelector('.w1-input').value;
+                const e1Val = row.querySelector('.e1-input').value;
+                const w2Val = row.querySelector('.w2-input').value;
+                const e2Val = row.querySelector('.e2-input').value;
+
+                if (w1Val !== '' || e1Val !== '' || w2Val !== '' || e2Val !== '') {
+                    const work1 = Number(w1Val) || 0;
+                    const exam1 = Number(e1Val) || 0;
+                    const work2 = Number(w2Val) || 0;
+                    const exam2 = Number(e2Val) || 0;
+                    termData[subject] = {
+                        work1: work1,
+                        exam1: exam1,
+                        work2: work2,
+                        exam2: exam2,
+                        total: work1 + exam1 + work2 + exam2
+                    };
+                }
+            });
+
+            return termData;
         }
 
         function saveStudentGrades() {
@@ -724,25 +911,17 @@
             const studentIndex = studentsDB.findIndex(s => s.id === currentSelectedStudentId);
             if (studentIndex === -1) return;
 
-            const rows = document.querySelectorAll('#admin-subjects-body tr');
-            const gradesData = {};
+            const term1Data = collectTermGrades('admin-term1-body');
+            const term2Data = collectTermGrades('admin-term2-body');
 
-            rows.forEach(row => {
-                const subject = row.querySelector('.work-input').dataset.subject;
-                const work = Number(row.querySelector('.work-input').value) || 0;
-                const exam = Number(row.querySelector('.exam-input').value) || 0;
-                gradesData[subject] = {
-                    work: work,
-                    exam: exam,
-                    total: work + exam
-                };
-            });
-
-            studentsDB[studentIndex].grades = gradesData;
+            studentsDB[studentIndex].grades = {
+                term1: term1Data,
+                term2: term2Data
+            };
             localStorage.setItem('arwa_school_students', JSON.stringify(studentsDB));
 
             const alertBox = document.getElementById('grades-alert');
-            alertBox.textContent = `✅ تم حفظ درجات الطالبة (${studentsDB[studentIndex].name}) بنجاح!`;
+            alertBox.textContent = `✅ تم حفظ درجات الفصلين للطالبة (${studentsDB[studentIndex].name}) بنجاح!`;
             alertBox.style.display = 'block';
             setTimeout(() => alertBox.style.display = 'none', 4000);
         }
@@ -757,12 +936,23 @@
             }
 
             studentsDB.forEach(student => {
-                const hasGrades = Object.keys(student.grades).length > 0;
+                const t1Count = student.grades?.term1 ? Object.keys(student.grades.term1).length : 0;
+                const t2Count = student.grades?.term2 ? Object.keys(student.grades.term2).length : 0;
+
+                let statusHtml = '<span style="color:#94a3b8;">لم ترصد بعد</span>';
+                if (t1Count > 0 && t2Count > 0) {
+                    statusHtml = '<span style="color:var(--success);font-weight:bold;">ف1 + ف2 ✓</span>';
+                } else if (t1Count > 0) {
+                    statusHtml = '<span style="color:var(--primary);font-weight:bold;">ف1 فقط ✓</span>';
+                } else if (t2Count > 0) {
+                    statusHtml = '<span style="color:var(--secondary);font-weight:bold;">ف2 فقط ✓</span>';
+                }
+
                 const tr = document.createElement('tr');
                 tr.innerHTML = `
                     <td style="font-weight:700;">${student.name}</td>
-                    <td style="font-family: monospace; font-size: 1.1rem; font-weight: bold; color: var(--primary);">${student.pin}</td>
-                    <td>${hasGrades ? '<span style="color:var(--success);font-weight:bold;">تم الرصد ✓</span>' : '<span style="color:#94a3b8;">لم ترصد بعد</span>'}</td>
+                    <td style="font-family: monospace; font-size: 1.05rem; font-weight: bold; color: var(--primary);">${student.pin}</td>
+                    <td>${statusHtml}</td>
                     <td>
                         <button class="btn btn-danger" style="padding: 0.3rem 0.7rem; font-size:0.8rem;" onclick="deleteStudent('${student.id}')">حذف</button>
                     </td>
@@ -777,6 +967,30 @@
                 localStorage.setItem('arwa_school_students', JSON.stringify(studentsDB));
                 renderStudentsList();
             }
+        }
+
+        function renderVisitorTermTable(tbodyId, termGrades) {
+            const tbody = document.getElementById(tbodyId);
+            tbody.innerHTML = '';
+            let termTotal = 0;
+
+            SUBJECTS.forEach(subject => {
+                const g = termGrades[subject] || { work1: 0, exam1: 0, work2: 0, exam2: 0, total: 0 };
+                termTotal += g.total;
+
+                const tr = document.createElement('tr');
+                tr.innerHTML = `
+                    <td style="font-weight:700; text-align:right; white-space:nowrap;">${subject}</td>
+                    <td>${g.work1}</td>
+                    <td>${g.exam1}</td>
+                    <td>${g.work2}</td>
+                    <td>${g.exam2}</td>
+                    <td class="total-cell">${g.total}</td>
+                `;
+                tbody.appendChild(tr);
+            });
+
+            return termTotal;
         }
 
         function searchResult() {
@@ -802,7 +1016,10 @@
                 return;
             }
 
-            if (Object.keys(student.grades).length === 0) {
+            const t1Grades = student.grades?.term1 || {};
+            const t2Grades = student.grades?.term2 || {};
+
+            if (Object.keys(t1Grades).length === 0 && Object.keys(t2Grades).length === 0) {
                 alertBox.textContent = 'ℹ️ تم العثور على الطالبة، ولكن لم يتم رصد درجاتها من قبل الإدارة بعد.';
                 alertBox.style.display = 'block';
                 return;
@@ -810,30 +1027,20 @@
 
             document.getElementById('res-student-name').textContent = student.name;
 
-            const tbody = document.getElementById('res-grades-body');
-            tbody.innerHTML = '';
+            const maxPerTerm = SUBJECTS.length * 100;
+            const total1 = renderVisitorTermTable('res-term1-body', t1Grades);
+            const total2 = renderVisitorTermTable('res-term2-body', t2Grades);
 
-            let grandTotal = 0;
+            const percent1 = ((total1 / maxPerTerm) * 100).toFixed(1);
+            const percent2 = ((total2 / maxPerTerm) * 100).toFixed(1);
 
-            SUBJECTS.forEach(subject => {
-                const g = student.grades[subject] || { work: 0, exam: 0, total: 0 };
-                grandTotal += g.total;
+            document.getElementById('res-term1-total').textContent = `${total1} / ${maxPerTerm}`;
+            document.getElementById('res-term1-percent').textContent = `${percent1}%`;
 
-                const tr = document.createElement('tr');
-                tr.innerHTML = `
-                    <td style="font-weight:700; text-align:right;">${subject}</td>
-                    <td>${g.work}</td>
-                    <td>${g.exam}</td>
-                    <td class="total-cell">${g.total}</td>
-                `;
-                tbody.appendChild(tr);
-            });
+            document.getElementById('res-term2-total').textContent = `${total2} / ${maxPerTerm}`;
+            document.getElementById('res-term2-percent').textContent = `${percent2}%`;
 
-            const maxPossible = SUBJECTS.length * 100;
-            const percentage = ((grandTotal / maxPossible) * 100).toFixed(1);
-
-            document.getElementById('res-total-score').textContent = `${grandTotal} / ${maxPossible}`;
-            document.getElementById('res-percentage').textContent = `${percentage}%`;
+            document.getElementById('res-grand-total').textContent = `${total1 + total2} / ${maxPerTerm * 2}`;
 
             resultBox.classList.remove('hidden');
         }
