@@ -434,7 +434,6 @@
         </div>
     </nav>
 
-    <!-- واجهة الموقع بالصورة -->
     <div id="hero-section" class="hero-section">
         <div class="hero-box">
             <img src="images.jpeg" alt="واجهة مدرسة أروى بنت أحمد الصليحي للبنات">
@@ -443,7 +442,6 @@
 
     <div class="container">
 
-        <!-- 1. قسم زائر الموقع (الاستعلام عن النتيجة) -->
         <section id="visitor-section" class="card">
             <h2 class="card-title">🔍 الاستعلام عن درجات الطالبة</h2>
             <p style="margin-bottom: 1.25rem; color: #64748b;">يرجى إدخال <strong>الاسم الرباعي للطالبة</strong> و <strong>الرقم السري</strong> بشكل متطابق لعرض كشف الدرجات.</p>
@@ -465,7 +463,6 @@
                 عرض النتيجة الآن
             </button>
 
-            <!-- نتيجة الطالبة مقسمة إلى فصل أول وفصل ثاني -->
             <div id="result-display" class="hidden" style="margin-top: 2rem; border-top: 2px dashed var(--border); padding-top: 1.5rem;">
                 <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 0.75rem; background: #f8fafc; padding: 1rem; border-radius: 10px; border: 1px solid var(--border);">
                     <div>
@@ -477,7 +474,6 @@
                     </div>
                 </div>
 
-                <!-- قسم نتائج الفصل الأول -->
                 <div class="term-header">
                     <h4>📘 درجات الفصل الدراسي الأول</h4>
                     <div style="font-size: 0.9rem; font-weight: 700;">
@@ -501,7 +497,6 @@
                     </table>
                 </div>
 
-                <!-- قسم نتائج الفصل الثاني -->
                 <div class="term-header term-2">
                     <h4>📗 درجات الفصل الدراسي الثاني</h4>
                     <div style="font-size: 0.9rem; font-weight: 700;">
@@ -527,7 +522,6 @@
             </div>
         </section>
 
-        <!-- 2. نافذة تسجيل دخول الأدمن -->
         <section id="admin-login-section" class="card hidden" style="max-width: 450px; margin: 2rem auto;">
             <h2 class="card-title">🔐 تسجيل دخول الإدارة</h2>
             <div id="login-alert" class="alert alert-error">البريد الإلكتروني أو كلمة المرور غير صحيحة!</div>
@@ -545,7 +539,6 @@
             </div>
         </section>
 
-        <!-- 3. لوحة تحكم الأدمن -->
         <section id="admin-dashboard" class="hidden">
             <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.5rem; flex-wrap: wrap; gap: 10px;">
                 <h2 style="color: var(--primary); font-size: 1.35rem;">⚙️ لوحة تحكم مدرسة أروى</h2>
@@ -567,7 +560,6 @@
                 </div>
             </div>
 
-            <!-- التبويب الأول: إضافة طالبة -->
             <div id="add-student-tab" class="card">
                 <h3 class="card-title">👩‍🎓 تسجيل طالبة جديدة وتوليد رقم سري</h3>
                 <div id="add-student-alert" class="alert alert-success"></div>
@@ -591,7 +583,6 @@
                 <button class="btn btn-secondary" onclick="saveNewStudent()">💾 حفظ بيانات الطالبة</button>
             </div>
 
-            <!-- التبويب الثاني: إدخال الدرجات (الفصل الأول والفصل الثاني) -->
             <div id="enter-grades-tab" class="card hidden">
                 <h3 class="card-title">📝 رصد درجات المواد الدراسية</h3>
                 
@@ -611,7 +602,6 @@
 
                 <div id="grades-alert" class="alert alert-success"></div>
 
-                <!-- قسم الفصل الأول -->
                 <div class="term-header">
                     <h4>📘 الفصل الدراسي الأول</h4>
                     <span style="font-size: 0.85rem; color: #334155;">اسحب الجدول أفقياً على الهاتف لرؤية جميع الخانات</span>
@@ -632,7 +622,6 @@
                     </table>
                 </div>
 
-                <!-- قسم الفصل الثاني -->
                 <div class="term-header term-2">
                     <h4>📗 الفصل الدراسي الثاني</h4>
                     <span style="font-size: 0.85rem; color: #334155;">اسحب الجدول أفقياً على الهاتف لرؤية جميع الخانات</span>
@@ -658,7 +647,6 @@
                 </button>
             </div>
 
-            <!-- التبويب الثالث: قائمة الطالبات -->
             <div id="students-list-tab" class="card hidden">
                 <h3 class="card-title">📋 سجل الطالبات والأرقام السرية</h3>
                 <div class="table-responsive">
@@ -679,8 +667,6 @@
         </section>
 
     </div>
-
-    <!-- أسفل الصفحة -->
     <footer>
         <div class="footer-content">
             <div class="visitors-badge">
@@ -715,7 +701,6 @@
             renderBothTermsTables();
         };
 
-        // اليوم والتاريخ بالهجري والميلادي
         function updateDates() {
             const now = new Date();
             const hijriFormatter = new Intl.DateTimeFormat('ar-SA-u-ca-islamic', {
@@ -729,7 +714,6 @@
             document.getElementById('gregorian-date').textContent = '📆 الميلادي: ' + gregorianFormatter.format(now);
         }
 
-        // تحديث عداد زوار الموقع
         function updateVisitorsCounter() {
             let count = Number(localStorage.getItem('arwa_visitors_count')) || 0;
             count += 1;
@@ -827,7 +811,34 @@
             studentsDB.push(newStudent);
             localStorage.setItem('arwa_school_students', JSON.stringify(studentsDB));
 
-            alertBox.innerHTML = `✅ تم تسجيل الطالبة <strong>${name}</strong> بنجاح! الرقم السري الخاص بها هو: <strong>${pin}</strong>`; alertBox.style.display = 'block';  document.getElementById('new-student-name').value = ''; generateNewPin(); }  function handleNameAutocomplete(query, listId, isGradeSelection = false) { const listEl = document.getElementById(listId); const cleanQuery = query.trim();  if (cleanQuery.length < 3) { listEl.style.display = 'none'; return; }  const matches = studentsDB.filter(s => s.name.includes(cleanQuery));  if (matches.length === 0) { listEl.style.display = 'none'; return; }  listEl.innerHTML = ''; matches.forEach(student => { const div = document.createElement('div'); div.className = 'suggestion-item'; div.innerHTML = `<span>${student.name}</span> <small style="color:#64748b;">(${student.pin})</small>`;
+            alertBox.innerHTML = `✅ تم تسجيل الطالبة <strong>${name}</strong> بنجاح! الرقم السري الخاص بها هو: <strong>${pin}</strong>`;
+            alertBox.style.display = 'block';
+
+            document.getElementById('new-student-name').value = '';
+            generateNewPin();
+        }
+
+        function handleNameAutocomplete(query, listId, isGradeSelection = false) {
+            const listEl = document.getElementById(listId);
+            const cleanQuery = query.trim();
+
+            if (cleanQuery.length < 3) {
+                listEl.style.display = 'none';
+                return;
+            }
+
+            const matches = studentsDB.filter(s => s.name.includes(cleanQuery));
+
+            if (matches.length === 0) {
+                listEl.style.display = 'none';
+                return;
+            }
+
+            listEl.innerHTML = '';
+            matches.forEach(student => {
+                const div = document.createElement('div');
+                div.className = 'suggestion-item';
+                div.innerHTML = `<span>${student.name}</span> <small style="color:#64748b;">(${student.pin})</small>`;
 
                 div.onclick = () => {
                     if (isGradeSelection) {
@@ -911,7 +922,54 @@
         }
 
         function collectTermGrades(tbodyId) {
-            const rows = document.querySelectorAll(`#${tbodyId} tr`); const termData = {};  rows.forEach(row => { const subject = row.querySelector('.w1-input').dataset.subject; const w1Val = row.querySelector('.w1-input').value; const e1Val = row.querySelector('.e1-input').value; const w2Val = row.querySelector('.w2-input').value; const e2Val = row.querySelector('.e2-input').value;  if (w1Val !== '' \vert{}\vert{} e1Val !== '' \vert{}\vert{} w2Val !== '' \vert{}\vert{} e2Val !== '') { const work1 = Number(w1Val) \vert{}\vert{} 0; const exam1 = Number(e1Val) \vert{}\vert{} 0; const work2 = Number(w2Val) \vert{}\vert{} 0; const exam2 = Number(e2Val) \vert{}\vert{} 0; termData[subject] = { work1: work1, exam1: exam1, work2: work2, exam2: exam2, total: work1 + exam1 + work2 + exam2 }; } });  return termData; }  function saveStudentGrades() { if (!currentSelectedStudentId) { alert('يرجى البحث عن اسم الطالبة واختيارها من القائمة أولاً!'); return; }  const studentIndex = studentsDB.findIndex(s => s.id === currentSelectedStudentId); if (studentIndex === -1) return;  const term1Data = collectTermGrades('admin-term1-body'); const term2Data = collectTermGrades('admin-term2-body');  studentsDB[studentIndex].grades = { term1: term1Data, term2: term2Data }; localStorage.setItem('arwa_school_students', JSON.stringify(studentsDB));  const alertBox = document.getElementById('grades-alert'); alertBox.textContent = `✅ تم حفظ درجات الفصلين للطالبة (${studentsDB[studentIndex].name}) بنجاح!`;
+            const rows = document.querySelectorAll(`#${tbodyId} tr`);
+            const termData = {};
+
+            rows.forEach(row => {
+                const subject = row.querySelector('.w1-input').dataset.subject;
+                const w1Val = row.querySelector('.w1-input').value;
+                const e1Val = row.querySelector('.e1-input').value;
+                const w2Val = row.querySelector('.w2-input').value;
+                const e2Val = row.querySelector('.e2-input').value;
+
+                if (w1Val !== '' || e1Val !== '' || w2Val !== '' || e2Val !== '') {
+                    const work1 = Number(w1Val) || 0;
+                    const exam1 = Number(e1Val) || 0;
+                    const work2 = Number(w2Val) || 0;
+                    const exam2 = Number(e2Val) || 0;
+                    termData[subject] = {
+                        work1: work1,
+                        exam1: exam1,
+                        work2: work2,
+                        exam2: exam2,
+                        total: work1 + exam1 + work2 + exam2
+                    };
+                }
+            });
+
+            return termData;
+        }
+
+        function saveStudentGrades() {
+            if (!currentSelectedStudentId) {
+                alert('يرجى البحث عن اسم الطالبة واختيارها من القائمة أولاً!');
+                return;
+            }
+
+            const studentIndex = studentsDB.findIndex(s => s.id === currentSelectedStudentId);
+            if (studentIndex === -1) return;
+
+            const term1Data = collectTermGrades('admin-term1-body');
+            const term2Data = collectTermGrades('admin-term2-body');
+
+            studentsDB[studentIndex].grades = {
+                term1: term1Data,
+                term2: term2Data
+            };
+            localStorage.setItem('arwa_school_students', JSON.stringify(studentsDB));
+
+            const alertBox = document.getElementById('grades-alert');
+            alertBox.textContent = `✅ تم حفظ درجات الفصلين للطالبة (${studentsDB[studentIndex].name}) بنجاح!`;
             alertBox.style.display = 'block';
             setTimeout(() => alertBox.style.display = 'none', 4000);
         }
@@ -970,7 +1028,6 @@
 
                 const tr = document.createElement('tr');
                 tr.innerHTML = `
-                    <td style="font-weight:700; text-align:right; white-space
                     <td style="font-weight:700; text-align:right; white-space:nowrap;">${subject}</td>
                     <td>${g.work1}</td>
                     <td>${g.exam1}</td>
